@@ -376,6 +376,7 @@ void Service::_packetOutput(Packet* pkt)
                 {
                     std::array<uint8_t, 46> padding;
                     padding.fill(0xff);
+                    padding[1] = 0x2c; // stuffing data_unit_id 0xFF must still carry data_unit_length 0x2C (EN 300 472)
                     
                     std::array<uint8_t, 188> ts;
                     ts.fill(0xff);
