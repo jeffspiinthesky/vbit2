@@ -3,4 +3,8 @@ Description=Automatically check active teletext service for updates
 
 [Service]
 Type=oneshot
+# At boot the first run can beat the network, so a fresh clone (e.g. onto a RAM
+# disk) would fail and wait for the next timer run. Wait up to 2 minutes for DNS,
+# then carry on regardless so an outage can't block updates.
+ExecStartPre=-/usr/bin/timeout 120 /bin/sh -c 'until getent hosts github.com >/dev/null; do echo "waiting for DNS"; sleep 5; done'
 ExecStart=%h/.local/bin/teletext-update
